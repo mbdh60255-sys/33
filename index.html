@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول متابعة العبادات - مثل جدول الحصص</title>
+<style>
+body {
+    font-family: "Tahoma", "Arial", sans-serif;
+    direction: rtl;
+    background-color: #f9fafc;
+    margin: 20px;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 16px;
+}
+th, td {
+    border: 1px solid #444;
+    padding: 10px;
+}
+th {
+    background-color: #4CAF50;
+    color: white;
+    font-size: 18px;
+}
+.section {
+    background-color: #f1f1f1;
+    font-weight: bold;
+    text-align: right;
+}
+input[type="checkbox"] {
+    transform: scale(1.4);
+}
+.status {
+    font-weight: bold;
+    margin-left: 5px;
+}
+</style>
+</head>
+<body>
+
+<h1>📅 جدول متابعة العبادات الأسبوعي (تصميم جدول الحصص)</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>العبادة</th>
+            <th>السبت</th>
+            <th>الأحد</th>
+            <th>الاثنين</th>
+            <th>الثلاثاء</th>
+            <th>الأربعاء</th>
+            <th>الخميس</th>
+            <th>الجمعة</th>
+        </tr>
+    </thead>
+    <tbody id="tableBody">
+        <!-- يتم إنشاء الصفوف تلقائيًا -->
+    </tbody>
+</table>
+
+<script>
+const days = ["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+
+const sections = {
+    "تكبيرة الإحرام والصلوات": ["الفجر","الظهر","العصر","المغرب","العشاء"],
+    "السنن الرواتب": ["سنة الفجر","سنة الظهر","سنة العصر","سنة المغرب","سنة العشاء"],
+    "قراءة القرآن": ["تدبر وجه","قراءة جزئين","ورد"],
+    "النوافل": ["ضحى","وتر","قيام الليل"],
+    "الأذكار": ["تسبيح 1000","تهليل 1000","صلاة على النبي 1000"],
+    "الدعاء": ["دعاء"],
+    "عمل صالح": ["عمل صالح"]
+};
+
+const tbody = document.getElementById("tableBody");
+
+// إنشاء الصفوف مثل جدول الحصص
+for (let section in sections) {
+    sections[section].forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        if (idx === 0) {
+            const tdSection = document.createElement("td");
+            tdSection.className = "section";
+            tdSection.textContent = section;
+            tdSection.rowSpan = sections[section].length;
+            tr.appendChild(tdSection);
+        }
+        const tdItem = document.createElement("td");
+        tdItem.textContent = item;
+        tdItem.style.fontWeight = "bold";
+        tr.appendChild(tdItem);
+
+        days.forEach(day => {
+            const td = document.createElement("td");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.dataset.key = section+"_"+item+"_"+day;
+
+            // تحميل من localStorage
+            if(localStorage.getItem(cb.dataset.key)==="true") cb.checked=true;
+
+            cb.addEventListener("change", function(){
+                localStorage.setItem(this.dataset.key, this.checked);
+            });
+
+            td.appendChild(cb);
+            tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+    });
+}
+</script>
+
+</body>
+  </html>
